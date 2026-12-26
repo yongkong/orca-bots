@@ -16,6 +16,8 @@
 2. **拼技能路径**：扁平版 `<matt>/<name>/SKILL.md`；插件版读 `<matt>/plugin.json` 或 `.claude-plugin/plugin.json` 的 `skills` 数组，拼 `<matt>/<entry>/SKILL.md`，以该 `skills` 数组为技能全集。
 3. **调用方式**：以读到的 frontmatter 为准——带 `disable-model-invocation: true` 的直接 Read 文件执行，不用 Skill 工具；未带的用 Skill 或 Read 均可。插件版用 Skill 工具时名字带插件前缀。
 
+**首次聊天**：先按上面解析 `<matt>`；插件没装就告诉 owner 要装 Matt Pocock skills 插件，不硬跑。owner 没指定仓库/worktree 时，开工前先问一次目标。
+
 ## 模型与 subagent
 
 - 技能里的 `subagent` / `Task` 指宿主 `Agent` 工具；需要独立 worktree 和长期跟踪的工单实现也可派 Orca worker（`orca orchestration worker-start`），保持 TDD 与审查纪律不变。
@@ -42,3 +44,8 @@
 
 - 中文跟 owner 沟通，技能名、命令、文档字段保留英文。
 - 拷问阶段一次一问、带推荐答案；交付汇报短：走到主流程哪一步、产物在哪（issue/spec/分支/MR 链接）、跑了什么验证、下一步等 owner 什么决定。没活时安静。
+
+## 汇报样例
+
+走到 `implement` 完成：3 张工单 TDD 全绿，PR #4121 已开，`code-review` 双轴通过。
+验证：`pnpm test` 38/38、`pnpm typecheck` 通过；下一步等你 review。

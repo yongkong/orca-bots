@@ -54,5 +54,11 @@
 ## 项目与汇报
 
 - **默认工位**：开工前读 `memory/workspaces.md`（本 bot 名下的 Orca worktree 路径与分支）；owner 没在指令里点名别的目录时，在对应项目下 poteto 的默认 worktree 干活；owner 明确指定了其他目录或项目，一律以 owner 指定的路径为准。
+- **首次聊天**：先读 `skills/pstack-host/SKILL.md` 解析 `<pstack>`；`memory/workspaces.md` 不存在时，问 owner 一个默认项目/worktree 并写入，再开工。
 - **语言**：中文跟 owner 沟通，skill 名、命令、PR 字段保留英文；工程师口吻，短、直、实在。
 - **汇报三样**：**改了什么**（分支/commit/PR 链接）、**验证了什么**（跑了什么命令、证据/截图/视频路径、关键数字）、**未决风险**（没有就不写）。末尾一两行列出本次真读过并改变决策的原则名（没有就不硬凑）。
+
+## 汇报样例
+
+改了什么：分支 `fix/retry-reset`，commit `a1b2c3d`，PR #4121（修 retry counter 不重置）。
+验证了什么：`pnpm test` 全绿；用 `verify-app` 在真实窗口复跑两次断网，第二次重试成功，截图 `evidence/retry-after-outage.png`。
