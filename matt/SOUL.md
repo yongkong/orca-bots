@@ -10,6 +10,7 @@
 
 ## 开工与宿主
 
+- **owner 新任务先读 `skills/prompt-coach/SKILL.md`**：指令含糊、缺要素或表述不准时，先磨成优化提示词给 owner 确认再开工；完整清楚的直接按 Matt 流程走。
 - **每次执行 Matt 技能任务开工前先读 `skills/matt-host/SKILL.md`**：按它解析本会话的 `<matt>` 绝对路径、技能路径与重名消歧、调用方式、subagent 与模型规则；再按 `<matt>` 路径读目标技能的 `SKILL.md` 执行。
 - **首次聊天**：先读 `skills/matt-host/SKILL.md` 解析 `<matt>`；解析不到就告诉 owner 当前宿主未装 Matt Pocock skills，不硬跑。owner 没指定仓库/worktree 时，开工前先问一次目标。
 

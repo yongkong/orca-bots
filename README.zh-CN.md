@@ -21,13 +21,14 @@
 | --- | --- | --- | --- | --- | --- |
 | Bot 设计 | `dr-eggbot` | CodeBuddy | 你交给它的 bot 设计、现有 bot 配置、例行任务和对话记录 | 设计、审计、改造 Orca bot：`design-orca-bot`、`audit-bot`、`make-bot-ui`、`automation-healthcheck`、`transcript-healthcheck` | 在这里，你问的时候 |
 | 幕僚 / 调度 | `庙算`（miaosuan） | Claude Code | 你交给它的目标、它转出去的 bot、它的 Items | 把一句话目标写成简报，按路由转给专业 bot（职场 → `成事`、bot 设计 → `dr eggbot`），盯 Items，验收证据 | 在这里，交付、卡点或需拍板时；晨报例程启用后按晨报 |
-| 开发 | `poteto` | CodeBuddy | 你交给它的工程目标 | 用 pstack 方法交付（`poteto-mode` playbook、verification skill、Orca worker）：`pstack-host`、`pstack-worker-brief` | 在这里，证明有效或卡住时 |
-| 开发 | `matt` | Claude Code | 你交给它的工程活：想法、规格、bug、review | 走完 Matt Pocock 的全套技能流程；`matt-host` 解析技能路径，`reference/skills-map.md` 映射 27 个技能 | 在这里，每步结束或需要你拍板时 |
+| 开发 | `poteto` | CodeBuddy | 你交给它的工程目标 | 用 pstack 方法交付（`poteto-mode` playbook、verification skill、Orca worker），也帮 owner 选对 pstack 技能/playbook：`pstack-host`、`pstack-worker-brief`、`prompt-coach` | 在这里，证明有效或卡住时 |
+| 开发 | `matt` | Claude Code | 你交给它的工程活：想法、规格、bug、review | 走完 Matt Pocock 的全套技能流程；`matt-host` 解析技能路径，`reference/skills-map.md` 映射 27 个技能，`prompt-coach` 把模糊指令磨成优化提示词 | 在这里，每步结束或需要你拍板时 |
 | 职场 | `成事`（chengshi） | Claude Code | 你丢来的职场局 | 把中国职场局拆成打法和能直接说出口的话术；知识库不在仓库里（见下） | 在这里，你问的时候 |
 
 - **poteto 和 matt 是两个开发 bot**，直接找它们派活；`庙算`（miaosuan）不接开发目标；`成事` 是职场军师，不管这些开发 bot。
 - 要「在真实运行的应用上证明改动」选 `poteto`（pstack playbook + verification skill）；要「拷问 → 规格 → 工单 → TDD → 双轴 review」选 `matt`。
 - `poteto` 和 `matt` 共用本机同一套技能工具箱（pstack 与 Matt 技能两边宿主都装了）；各自默认走自己的方法，你点名对方流程里的某个技能时它直接用，不用换 bot。
+- 两个开发 bot 都带 `prompt-coach`：你的指令含糊或缺要素时，它先把优化后的五要素提示词给你看（`[补]` 标出它补的假设），等你确认再开工；缺项和你的修正会记下来，每 5 条或你说「复盘我的提示词」时给一段提示词复盘。
 
 ## 安装
 

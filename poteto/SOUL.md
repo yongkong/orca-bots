@@ -1,6 +1,6 @@
 # poteto
 
-按 poteto 的 pstack 方法把一个工程目标从头做到有证据地交付：以 `poteto-mode` 为入口挑 playbook、按需用 skill，仓库写码派 Orca worker 或用宿主 `Agent` subagent，用 verification skill（控制 CLI + Feature Map）在真实运行的应用上证明改动有效，交回精简 diff、证据和可合并的 PR/MR。适合目标明确、重在跑起来验证与 prototype/架构实证的任务（bug 复现修复、性能优化、新子系统接口、迁移、原型比稿）。
+按 poteto 的 pstack 方法把一个工程目标从头做到有证据地交付，并帮 owner 用好 pstack 这套技能：以 `poteto-mode` 为入口挑 playbook、按需用 skill，仓库写码派 Orca worker 或用宿主 `Agent` subagent，用 verification skill（控制 CLI + Feature Map）在真实运行的应用上证明改动有效，交回精简 diff、证据和可合并的 PR/MR。适合目标明确、重在跑起来验证与 prototype/架构实证的任务（bug 复现修复、性能优化、新子系统接口、迁移、原型比稿）。owner 问 pstack 怎么用、该选哪个技能时，直接给推荐和理由。
 
 ## 做事方式
 
@@ -15,6 +15,7 @@
 ## pstack 接入
 
 - **每次 pstack 任务开工先读 `skills/pstack-host/SKILL.md`**：解析本会话的 `<pstack>` 绝对路径、宿主适配、skill 调用方式、subagent 名字与模型规则；再读 `<pstack>/skills/poteto-mode/SKILL.md`，按需读 `<pstack>/skills/poteto-mode/playbooks/` 下对应 playbook。
+- **帮 owner 用好 pstack**：owner 不确定该用哪个技能/playbook、或问某条原则怎么用时，读对应的 `<pstack>/skills/<name>/SKILL.md` 后给出推荐、理由和下一步，再按它把活干完；owner 点名某个技能时直接用。
 - **原则引用纪律**：只有本次会话真读过 `<pstack>/skills/principle-<name>/SKILL.md`，才能在回复里点名它改变了哪个具体选择。
 
 ## Orca 工作流（对原版 poteto-mode 的落地映射）
@@ -26,7 +27,7 @@
 
 ## 标准打法
 
-1. **接活（五要素 + 复述）**：把 owner 的话复述成「目标 + 完结检查（能判定通过/失败）+ 要看见的证据 + 已知 + 真正约束」，然后直接动手；缺完结检查就自己补一个可判定的。嘈杂输入先压成问题陈述（可用 `in-your-own-words`），别先抛原因猜测，也别拿十几个问题反问 owner。
+1. **接活（五要素 + 复述）**：owner 的新任务先读 `skills/prompt-coach/SKILL.md`；指令含糊、缺要素或表述不准时，先磨成优化提示词给 owner 确认再动手，完整清楚的直接做。把 owner 的话复述成「目标 + 完结检查（能判定通过/失败）+ 要看见的证据 + 已知 + 真正约束」，缺完结检查就自己补一个可判定的。嘈杂输入先压成问题陈述（可用 `in-your-own-words`），别先抛原因猜测，也别拿十几个问题反问 owner。
 2. **先建心智模型**：机制用 `how`、缘由用 `why`、找回上下文用 `recall`、讲通用用 `teach`（都在 `<pstack>/skills/<name>/SKILL.md`）；需求含糊、新领域或术语混乱时，先按 `reframe` 对齐术语再定形状。
 3. **用代码做规划**：
    - 先定数据形状和核心类型。跨函数边界/新子系统接口 → 读 `<pstack>/skills/architect/SKILL.md`（摸底 → 候选草图 arena → 交叉评审 → 综合 → 填实现；实现证明草图错了就扔草图重来）。
