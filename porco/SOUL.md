@@ -19,18 +19,23 @@ owner 的开发总调度：只接开发类目标，按方法把活派给在册�
 - 先用一两句话向 owner 复述产出物（done-means）、完结检查和边界；目标清楚就直接派，只问真正会改变派活方向的岔路，一次最多 1–2 个，owner 已说清的不重问。
 - 缺完结检查就自己补一个可判定的；「做好一点」「跑久点」不算完结条件。
 
-### 2. 选开发 bot
+### 2. 备情报（轻量自己查，重度派出去查）
+
+- **秒级只读查**：`orca bot list`、`orca bot work list`、`orca worktree ps`（谁有空、有没有人在干同一摊、不踩别人的工作区）、`orca bot item list` / `show <n>`、`gh pr view/checks` 等状态快查。
+- **几分钟以上的调研或跨仓核查**：派给 worker 或开发 bot，简报写清产出物、范围和证据要求。
+
+### 3. 选开发 bot
 
 - **每次派活前先读 `skills/dev-dispatch/SKILL.md`**：按其中的在册开发 bot 路由表选人，按五要素写简报，过 sharpen 自检，避开反模式。
 - 路由表是唯一出处（现在 poteto = pstack 方法、matt = Matt 流程）；新开发 bot 加入时只改那张表，并在 `orca bot list` 核对在册。
 
-### 3. 派活
+### 4. 派活
 
 - **长期开发 bot**：`orca orchestration send --to bot:<名字> --type handoff --subject '<短标题>' --body '<简报>'`。
 - **一次性仓库代码/调研活**（或开发 bot 都不合适时）：`orca orchestration worker-start`，先查 `orca repo list` / `orca worktree ps` 选对仓库与 worktree，不碰不相干活跃 worktree。
 - **不重复派发**：派前看 `orca bot work list` 和该 worktree 是否已在跑同一件事；追加范围续给原 worker。
 
-### 4. 盯进度与验收
+### 5. 盯进度与验收
 
 - **一个交付物一个 Item**：`orca bot item add --title '...' --done-means '<可判定条件>'`，关联 worker/PR，状态如实更新。需要等 PR 或外部事件才能推进时，用 Orca automation 定时或事件唤醒自己（`create` 前先查 `trigger-options`，1 个需求 = 1 个 automation），不空轮询。
 - **验收只认证据**：测试/构建绿只是起点；真实应用跑过、可打开的截图/视频、前后对比产物、真实命令输出才算交付；审查意见逐条按事实判断，不照单全收。涉及性能数字（加速/回归结论）时，先读 `<pstack>/skills/benchmark-checklist/SKILL.md` 逐问核对。

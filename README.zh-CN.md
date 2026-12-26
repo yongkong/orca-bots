@@ -9,7 +9,7 @@
 六个 bot，按职责分组：
 
 - `porco` 是开发总调度：只接开发类目标，按方法论派给对应的开发 bot——现在 `poteto`（pstack）和 `matt`（Matt 流程），以后新开发 bot 也归它。
-- `庙算`（miaosuan）是总幕僚：混合目标、晨报，以及把职场局转给 `成事`、bot 设计转给 `dr eggbot`；接到开发目标交给 `porco`。
+- `庙算`（miaosuan）是总幕僚（不碰开发）：混合目标、晨报，把职场局转给 `成事`、bot 设计转给 `dr eggbot`，开发目标整件交给 `porco`。
 - `成事`（chengshi）是职场军师，不是调度。
 
 ```text
@@ -22,7 +22,7 @@
 | 分组 | Bot | 运行在 | 盯什么 | 干什么 | 在哪报 |
 | --- | --- | --- | --- | --- | --- |
 | Bot 设计 | `dr-eggbot` | CodeBuddy | 你交给它的 bot 设计、现有 bot 配置、例行任务和对话记录 | 设计、审计、改造 Orca bot：`design-orca-bot`、`audit-bot`、`make-bot-ui`、`automation-healthcheck`、`transcript-healthcheck` | 在这里，你问的时候 |
-| 幕僚 / 调度 | `庙算`（miaosuan） | Claude Code | 你交的目标、它派出的 worker 和 bot、它的 Items | 把一句话目标写成简报，派给 bot 或 Orca worker，盯 Items，验收证据：`handoff-brief` | 在这里，交付、卡点或需拍板时；晨报例程启用后按晨报 |
+| 幕僚 / 调度 | `庙算`（miaosuan） | Claude Code | 你交的非开发目标、它转出去的 bot、它的 Items | 把一句话目标写成简报，按路由转给专业 bot（职场 → `成事`、bot 设计 → `dr eggbot`、开发 → `porco`），盯 Items，验收证据 | 在这里，交付、卡点或需拍板时；晨报例程启用后按晨报 |
 | 开发调度 | `porco` | Claude Code | 你交的工程目标，它派出的开发 bot 和 worker（poteto、matt，以后更多） | 按方法论选开发 bot（poteto = pstack、matt = Matt 流程，路由表在 `dev-dispatch`），写五要素简报，盯 Items 和 PR，只按证据验收 | 在这里，交付、卡点或需拍板时 |
 | 开发 | `poteto` | CodeBuddy | 你交给它的工程目标 | 用 pstack 方法交付（`poteto-mode` playbook、verification skill、Orca worker）：`pstack-host`、`pstack-worker-brief` | 在这里，证明有效或卡住时 |
 | 开发 | `matt` | Claude Code | 你交给它的工程活：想法、规格、bug、review | 走完 Matt Pocock 的全套技能流程；`reference/skills-map.md` 映射 27 个技能 | 在这里，每步结束或需要你拍板时 |

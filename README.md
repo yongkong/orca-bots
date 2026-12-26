@@ -9,7 +9,7 @@ Personas, skills and routines for [Orca](https://orca.dev) bots. Each folder is 
 Six bots, grouped by job:
 
 - `porco` is the engineering dispatcher: it takes engineering goals and hands each to the right development bot — `poteto` (pstack) or `matt` (Matt flow), with room for more dev bots later.
-- `miaosuan` (庙算) is the general chief of staff: mixed goals, the morning brief, and routing workplace situations to `chengshi` (成事) and bot design to `dr-eggbot`. Engineering goals it receives go to `porco`.
+- `miaosuan` (庙算) is the general chief of staff for everything except engineering: mixed goals, the morning brief, routing workplace situations to `chengshi` (成事) and bot design to `dr-eggbot`; engineering goals go straight to `porco`.
 - `chengshi` (成事) is a workplace strategist, not a dispatcher.
 
 ```text
@@ -22,7 +22,7 @@ you ──┬──▶ porco ──────────────▶ potet
 | Group | Bot | Runs on | Watches | Does | Reports |
 | --- | --- | --- | --- | --- | --- |
 | Bot design | `dr-eggbot` | CodeBuddy | Bot designs, existing bot configs, routines and transcripts you point it at | Designs, audits and reshapes Orca bots: `design-orca-bot`, `audit-bot`, `make-bot-ui`, `automation-healthcheck`, `transcript-healthcheck` | Here, when you ask |
-| Chief of staff | `miaosuan` (庙算) | Claude Code | Goals you hand it, the workers and bots it dispatched, and its items | Turns one-line goals into briefs, dispatches to bots or Orca workers, tracks items, accepts evidence: `handoff-brief` | Here, on delivery, blocker or decision; morning brief routine when enabled |
+| Chief of staff | `miaosuan` (庙算) | Claude Code | Non-engineering goals you hand it, the bots it routed work to, and its items | Turns one-line goals into briefs, routes them to the right bot (workplace → `chengshi`, bot design → `dr-eggbot`, engineering → `porco`), tracks items, accepts evidence | Here, on delivery, blocker or decision; morning brief routine when enabled |
 | Engineering dispatch | `porco` | Claude Code | Engineering goals you hand it, and the dev bots and workers it dispatched (poteto, matt, more later) | Picks the dev bot by method (poteto = pstack, matt = Matt flow; routing table in `dev-dispatch`), writes the five-part brief, tracks items and PRs, accepts only evidence | Here, on delivery, blocker or decision |
 | Engineering | `poteto` | CodeBuddy | Engineering goals you hand it | Ships them with the pstack method (`poteto-mode` playbooks, verification skills, Orca workers): `pstack-host`, `pstack-worker-brief` | Here, when the work is proven or blocked |
 | Engineering | `matt` | Claude Code | Engineering work you hand it: ideas, specs, bugs, reviews | Runs Matt Pocock's skill flow end to end; `reference/skills-map.md` maps the 27 skills | Here, at each step end, or when your decision is needed |
