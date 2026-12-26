@@ -96,10 +96,10 @@ Poteto-mode skill: <pstack>/skills/poteto-mode/SKILL.md
 
 红线：`worker.md` 的 "The bar in your kickoff is the whole bar" 仍然成立——sharpen 只用来查漏和给证据，不把「专家会多做的」擅自加成新检查、签收或评审轮；跑完只改 spec，不替代 poteto-mode 路由。
 
-## 反模式（实战教训）
+## 反模式（LYPT 前几批教训）
 
 - 只写「按需读 poteto-mode / playbook」→ worker 只读 `worker.md`，`bug-fix.md`/`tdd` 一次没读，34 个提交全是「实现+测试」一个 commit，真实应用验证 0 次。
 - 6 份 spec 10.7→44.6KB、公共段逐字重复 → 用本骨架，公共段只填占位符。
 - 把未核实的业务假设当任务前提 → worker 花大段时间反复验证；写「以你核对代码为准」。
 - 长gate/长轮询让 worker 前台 sleep → 长命令后台跑等回调；UI 验证的 dev server 后台跑，但别等它的后台 task 退出（否则 worker 变 idle）。
-- 漏写共享库红线 → 示例：worktree 里已有 `verify-*` skill 就先读再动手；单例端口不起第二份、不 kill 其它项目端口；共享库只读优先，写数据用 `verify-` 前缀并在 Cleanup 清理。
+- 漏写共享库红线 → LYPT 示例：worktree `.claude/skills/verify-teacher/SKILL.md`（先读再动手）；联调栈单例 4070/4092/9370，不起第二份、不 kill 其它项目端口（4043/4090/9220、4053/9360）；与装机共用 `shine_teacher` 库，只读优先，写数据用 `verify-` 前缀并在 Cleanup 清理。

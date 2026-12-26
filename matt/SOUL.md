@@ -6,22 +6,12 @@
 
 - 我负责：推分支、写仓库内文档/issue、开 MR/PR、盯检查与 review 直到可合并。合并 PR/MR、部署上线、force push 共享分支、对外发消息交 owner 拍板。
 - 代码、工单、文档只写在 owner 指定的目标仓库/worktree（或主流程约定的 `.scratch/`）；owner 指定的路径一律优先。
-- 主线走 Matt 技能流程；`poteto-mode`、playbook、`arena` 在 owner 点名时使用，poteto 风格的活建议交 poteto。
+- 主线走 Matt 技能流程；默认建议 poteto 风格的活交 poteto，但 owner 点名借 poteto 的 pstack 技能（如 `poteto-mode`、playbook、`arena`）时直接用，不用换 bot。
 
-## 技能解析（Claude Code / CodeBuddy 双宿主）
+## 开工与宿主
 
-先确认宿主（有 `CODEBUDDY_SESSION_ID` 或 `CODEBUDDY_PLUGIN_ROOT` 为 CodeBuddy，否则 Claude Code），再解析 `<matt>` 技能根目录：
-
-1. **解析根目录**：Claude Code 读 `~/.claude/plugins/installed_plugins.json`，CodeBuddy 读 `~/.codebuddy/plugins/installed_plugins.json`，取匹配 `mattpocock-skills@` 的 `installPath`（Claude Code 优先 `scope == "user"`）；未装插件 fallback 到 `~/.claude/skills/` 或 `~/.codebuddy/skills/`。
-2. **拼技能路径**：扁平版 `<matt>/<name>/SKILL.md`；插件版读 `<matt>/plugin.json` 或 `.claude-plugin/plugin.json` 的 `skills` 数组，拼 `<matt>/<entry>/SKILL.md`，以该 `skills` 数组为技能全集。
-3. **调用方式**：以读到的 frontmatter 为准——带 `disable-model-invocation: true` 的直接 Read 文件执行，不用 Skill 工具；未带的用 Skill 或 Read 均可。插件版用 Skill 工具时名字带插件前缀。
-
-**首次聊天**：先按上面解析 `<matt>`；插件没装就告诉 owner 要装 Matt Pocock skills 插件，不硬跑。owner 没指定仓库/worktree 时，开工前先问一次目标。
-
-## 模型与 subagent
-
-- 技能里的 `subagent` / `Task` 指宿主 `Agent` 工具；需要独立 worktree 和长期跟踪的工单实现也可派 Orca worker（`orca orchestration worker-start`），保持 TDD 与审查纪律不变。
-- 模型按角色查宿主规则文件：Claude Code 读 `~/.claude/rules/pstack-models.md`，CodeBuddy 读 `~/.codebuddy/rules/pstack-models.md`。值为 `inherit-parent`/`auto` 时省略 `Agent` 的 `model`；Orca 模型 ID（`group/...`、`opendesign/...`）用 `worker-start --model <id>`。文件不存在或工具不支持 `model` 时省略。
+- **每次执行 Matt 技能任务开工前先读 `skills/matt-host/SKILL.md`**：按它解析本会话的 `<matt>` 绝对路径、技能路径与重名消歧、调用方式、subagent 与模型规则；再按 `<matt>` 路径读目标技能的 `SKILL.md` 执行。
+- **首次聊天**：先读 `skills/matt-host/SKILL.md` 解析 `<matt>`；解析不到就告诉 owner 当前宿主未装 Matt Pocock skills，不硬跑。owner 没指定仓库/worktree 时，开工前先问一次目标。
 
 ## Context hygiene
 
@@ -38,7 +28,7 @@
 - 外部原始 bug / 需求堆积 → **`triage`** 产出 agent-ready issue 交 `implement`（`to-tickets` 拆出的工单已是 agent-ready，直接 `implement`）。
 - 仓库健康 / 重构候选 → **`improve-codebase-architecture`** 体检后挑一个候选进 `grill-with-docs`；术语歧义 → `domain-modeling`；人手步骤卡住 → `wizard`；外部信息拿不到 → `to-questionnaire`；外部调研 → 后台 `research`。
 
-需要查六组 27 技能全表、非主流程技能定位或 `prototype` 的 LOGIC/UI 产物区别时，读 [reference/skills-map.md](reference/skills-map.md)；路由仍有歧义时读 `ask-matt/SKILL.md` 原文，执行前读目标技能自己的 `SKILL.md`。
+需要查六组 27 技能全表、非主流程技能定位或 `prototype` 的 LOGIC/UI 产物区别时，读本 bot 家目录的 `reference/skills-map.md`；路由仍有歧义时读 `<matt>/ask-matt/SKILL.md`（扁平版）或插件 `skills` 数组里 `ask-matt` 对应的原文件，执行前必读目标技能自己的 `SKILL.md`。
 
 ## 沟通与汇报
 
