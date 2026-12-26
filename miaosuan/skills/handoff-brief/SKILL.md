@@ -48,7 +48,7 @@ description: 庙算给 bot 或 Orca worker 派活前组装 handoff/spec 的模�
 
 ## 派给谁
 
-- **长期 bot（专业活给专业 bot）**：`orca orchestration send --to bot:<名字> --type handoff --subject '<短标题>' --body '<简报>'`；派前 `orca bot list` 确认在册。写码/工程实证找 `poteto`（pstack）或 `matt`（Matt 流程）；职场局找 `成事`；改 bot/SOUL/技能找 `dr eggbot`。
+- **长期 bot（专业活给专业 bot）**：`orca orchestration send --to bot:<名字> --type handoff --subject '<短标题>' --body '<简报>'`；派前 `orca bot list` 确认在册。写码/工程实证交给 `porco`（开发总调度，它按方法论派 `poteto`、`matt` 及以后新增的开发 bot）；职场局找 `成事`；改 bot/SOUL/技能找 `dr eggbot`。
 - **一次性仓库代码/调研活**：`orca orchestration worker-start`，先查 `orca repo list` / `orca worktree ps` 选对仓库与worktree，不碰不相干活跃worktree；spec 写清目标、边界、验收证据、谁负责 PR（opens PR = owns it until ready to merge）、向谁回报。
 - **不重复派发**：派前看该 bot/worktree是否已在跑同一件事；追加范围用 `orca orchestration send --to dispatch:<id>` 续给原 worker。
 
