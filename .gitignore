@@ -1,0 +1,10 @@
+# Orca-managed or per-installation files, never commit
+MEMORY.md
+memory/
+AGENTS.md
+CLAUDE.md
+CODEBUDDY.local.md
+bot.json
+.claude/
+.agents/
+import/
