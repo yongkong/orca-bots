@@ -28,7 +28,7 @@
 - **poteto 和 matt 是两个开发 bot**，直接找它们派活；`庙算`（miaosuan）不接开发目标；`成事` 是职场军师，不管这些开发 bot。
 - 要「在真实运行的应用上证明改动」选 `poteto`（pstack playbook + verification skill）；要「拷问 → 规格 → 工单 → TDD → 双轴 review」选 `matt`。
 - `poteto` 和 `matt` 共用本机同一套技能工具箱（pstack 与 Matt 技能两边宿主都装了）；各自默认走自己的方法，你点名对方流程里的某个技能时它直接用，不用换 bot。
-- `poteto` 带 `prompt-coach`：你的指令含糊或缺要素时，它先按 pstack 的要义（`sharpen` 四问、`in-your-own-words` 复述、真实运行的结果作证据）把优化后的五要素提示词给你看（`[补]` 标出它补的假设），等你确认再开工；缺项和你的修正会记下来，每 5 条或你说「复盘我的提示词」时给一段提示词复盘。你显式调用 `/sharpen` 或 `in-your-own-words` 时直接执行，不再多问一次确认。
+- `poteto` 带 `prompt-coach`：你的指令缺要素或含糊时，可逆的缺口它自己补齐（`[补]` 标出补的假设）直接开工；只有方向不可逆、真歧义或自相矛盾才停下确认，先给你一份按 pstack 要义（`sharpen` 四问、`in-your-own-words` 复述、真实运行的结果作证据）写的五要素提示词。缺项和你的修正会记下来，每 5 条或你说「复盘我的提示词」时给一段提示词复盘。你显式调用 `/sharpen` 或 `in-your-own-words` 时直接执行，不再多问一次确认。
 
 ## 安装
 

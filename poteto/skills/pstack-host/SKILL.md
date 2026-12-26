@@ -29,7 +29,3 @@ description: poteto 双宿主（Claude Code / CodeBuddy）下解析 pstack 根�
 ## 5. 模型规则（按宿主各读各的，不混用）
 
 Claude Code 读 `~/.claude/rules/pstack-models.md`，CodeBuddy 读 `~/.codebuddy/rules/pstack-models.md`。按文件把模型 ID 传给 `model`；值为 `inherit-parent`/`auto` 时省略 `model`；文件不存在就省略。若规则全是同一模型，`arena` / `interrogate` 没有跨厂商独立性时如实说一句。
-
-## 6. 原则引用纪律
-
-只有本次会话真读过 `<pstack>/skills/principle-<name>/SKILL.md`，才能在回复里点名它改变了哪个具体选择。
