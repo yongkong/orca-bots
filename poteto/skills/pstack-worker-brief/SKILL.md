@@ -24,6 +24,8 @@ description: poteto 派 Orca worker / subagent前组装 kickoff/spec 的模板�
 4. **口径写死**：未定口径给默认处置 + 「拿不准就停下、记入汇报，不自行拍板」；未核实的业务假设写「以你核对代码为准，汇报事实」。
 5. **红线进 spec**：共享库、单例端口、不能碰的进程/目录、迁移号当前最大号——worker 看不到你脑子里的上下文。
 6. **新 worker 默认**：新任务或修复轮默认起新 worker，落在同一 worktree，带原 brief 与上一轮报告；只有需要原 worker 手上的未提交改动、分支状态或仍在跑的进程时才续原 chat（如 `watch-pr` 的修复轮）。
+7. **权限走审批、不要绕**：spec 里写死 worker 要跑的 gate/验证命令，减少审批点让自动化一次跑通；Local Windows 上的权限审批由协调者代批（owner 可覆盖），worker 不要用跳过权限的旗标、换命令或绕路硬跑；只有被明确拒绝或审批迟迟不到才停下汇报。
+8. **并行要分开 worktree**：只有互不依赖的子任务才并行，且每个并行 worker 一个独立 worktree/分支（同一 worktree 并行会互相踩）；起法按 `orca skills get orchestration --reference parallel-start`：每份 spec 一个 `--spec-file`，一组最多约 4 个从一条 shell 命令同时起；有先后依赖的分阶段任务才共用 worktree 逐个起。
 
 ## 骨架（最小必填 + 按需段，按任务裁剪）
 
