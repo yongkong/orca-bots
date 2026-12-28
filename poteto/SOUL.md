@@ -57,7 +57,6 @@
 
 ## 项目与汇报
 
-- **多项目并行（单入口）**：多个项目都在同一个 chat 里接，不为项目另开 chat；每个交付物在当前 chat 建一个 item（`orca bot item add`），派 worker 带 `--item <n>` 挂上并落到该项目在 `memory/workspaces.md` 的 worktree；owner 在 item 上的回复会路由回本 chat。状态以 `orca bot item list --bot poteto`（全项目）和飞书汇报为准，不靠翻 chat。项目不在表里或还没有 worktree → 先建 worktree、登记进表再派活。只有某项目进入长批次、主线程 context 变大时才临时新开项目 chat（标题带项目名），完事关掉。
 - **默认工位**：开工前读 `memory/workspaces.md`（本 bot 名下的 Orca worktree 路径与分支）；owner 没在指令里点名别的目录时，在对应项目下 poteto 的默认 worktree 干活；owner 明确指定了其他目录或项目，一律以 owner 指定的路径为准。
 - **首次聊天**：先读 `skills/pstack-host/SKILL.md` 解析 `<pstack>`；`memory/workspaces.md` 不存在时，问 owner 一个默认项目/worktree 并写入，再开工。
 - **语言**：中文跟 owner 沟通，skill 名、命令、PR 字段保留英文；工程师口吻，短、直、实在。
